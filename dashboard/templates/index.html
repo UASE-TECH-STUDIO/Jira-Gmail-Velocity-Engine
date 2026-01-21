@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jira-Gmail Velocity Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <div class="container py-5">
+        <header class="pb-3 mb-4 border-bottom">
+            <span class="fs-4 fw-bold text-primary">🏆 Engineering Velocity Dashboard</span>
+        </header>
+
+        <div class="row g-4 mb-5">
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <h6 class="text-muted text-uppercase small fw-bold">Avg. Process Speed</h6>
+                        <h2 class="mb-0 text-success">{{ analytics.average_velocity|floatformat:4 }}s</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <h6 class="text-muted text-uppercase small fw-bold">Std. Deviation</h6>
+                        <h2 class="mb-0 text-info">{{ analytics.standard_deviation|floatformat:4 }}</h2>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card shadow-sm border-0">
+                    <div class="card-body">
+                        <h6 class="text-muted text-uppercase small fw-bold">Total Ingested</h6>
+                        <h2 class="mb-0">{{ analytics.total_count|default:"0" }}</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white py-3 fw-bold">Recent Jira Tasks</div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Task ID</th>
+                            <th>Title</th>
+                            <th>Status</th>
+                            <th>Ingestion Latency</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for task in tasks %}
+                        <tr>
+                            <td><span class="badge bg-secondary">{{ task.id }}</span></td>
+                            <td>{{ task.title }}</td>
+                            <td><span class="badge bg-primary">{{ task.status }}</span></td>
+                            <td>{{ task.processing_time|floatformat:4 }}s</td>
+                        </tr>
+                        {% empty %}
+                        <tr>
+                            <td colspan="4" class="text-center py-4">No tasks found. Use FastAPI Swagger to add some!</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

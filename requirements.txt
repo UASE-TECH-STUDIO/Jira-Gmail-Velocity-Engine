@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+pydantic
+numpy
+requests
+django
+pytest
+pytest-asyncio
